@@ -1,131 +1,99 @@
-# 📄 Reconhecimento de Texto e Extração de Tabelas em Documentos com Amazon Textract
+# Extração de Dados e Tabelas em Documentos com Amazon Textract
 
-> **Desafio de Projeto — Digital Innovation One (DIO)**  
-> **Trilha:** Inteligência Artificial & Serviços de IA na AWS  
-> **Tecnologia:** Amazon Textract (`Analyze Document` → `Tables`)
+Projeto desenvolvido para a trilha de Inteligência Artificial & AWS da Digital Innovation One (DIO), focado na análise automática e estruturada de uma Nota Fiscal Eletrônica utilizando o **Amazon Textract** (`Analyze Document` → `Tables`).
 
 ---
 
-## 📌 Visão Geral do Projeto
+## Sobre o Projeto
 
-Este projeto demonstra a utilização prática do **Amazon Textract** para o reconhecimento OCR inteligente de textos e a extração estruturada de dados dispostos em **tabelas** a partir de um documento fiscal (Nota Fiscal Eletrônica).
+O objetivo deste teste foi avaliar a capacidade do Amazon Textract de reconhecer a estrutura tabular de documentos fiscais sem a necessidade de criar modelos customizados de Machine Learning.
 
-Ao contrário de soluções tradicionais de OCR que apenas extraem texto simples sem contexto tabular, o recurso **Analyze Document → Tables** do Amazon Textract é capaz de identificar automaticamente:
-- A estrutura espacial de tabelas, linhas e colunas;
-- O relacionamento entre cabeçalhos e valores em células;
-- Células mescladas e formatações complexas (*Merged Cells*);
-- Os **Confidence Scores** (nível de certeza percentual) calculados pela AWS para cada célula reconhecida.
+Para otimizar o uso da AWS e focar na funcionalidade necessária, executei uma análise focada exclusivamente no recurso **Tables**, extraindo com precisão os dados cadastrais, itens da nota, valores de impostos e totais.
 
 ---
 
-## 📸 Evidência Visual da Análise
+## Evidência de Análise no Console AWS
 
-![Resultado do Amazon Textract no Console AWS](./imagens/resultado-textract.png)
+![Resultado da Análise no Amazon Textract](./imagens/resultado-textract.png)
 
 ---
 
-## 📁 Estrutura do Repositório
+## Estrutura do Repositório
 
 ```text
 analise-texto-amazon-textract/
 │
 ├── imagens/
-│   ├── nota-fiscal.png            # Imagem do documento fiscal original
-│   └── resultado-textract.png     # Evidência visual do Amazon Textract no console AWS
+│   ├── nota-fiscal.png            # Documento fiscal utilizado no teste
+│   └── resultado-textract.png     # Screenshot do console AWS com a opção "Visualize table data"
 │
 ├── resultados/
-│   └── resultado.txt              # Dados das 4 tabelas consolidadas com métricas de confiança
+│   └── resultado.txt              # Extração bruta consolidada das 4 tabelas e Confidence Scores
 │
-└── README.md                      # Documentação técnica completa do projeto
+└── README.md                      # Documentação do projeto
 ```
 
 ---
 
-## 🛠️ Passo a Passo da Execução no Console AWS
+## Passo a Passo Executado
 
-1. **Acesso ao Console:**
-   - Acesse o **Amazon Textract** na região `us-east-1` (Norte da Virgínia).
-2. **Seleção da Feature:**
-   - Navegue até **Analyze Document** e selecione a opção **Tables** (mantendo desativados recursos adicionais como Forms ou Queries para otimização de custos e requisições).
-3. **Envio da Imagem:**
-   - Realize o upload da imagem da Nota Fiscal (`nota-fiscal.png`).
-4. **Visualização Interativa:**
-   - Ative a opção **"Visualize table data"** no canto inferior direito para inspecionar o mapeamento de células e cabeçalhos em tempo real no console AWS.
-5. **Exportação de Evidências:**
-   - Faça o download dos resultados gerados e salve as imagens de evidência.
+1. **Acesso ao Console:** Abri o Amazon Textract na região `us-east-1` (Norte da Virgínia).
+2. **Configuração da Análise:** Acessei a seção **Analyze Document** e selecionei apenas a opção **Tables** para otimizar requisições e custos.
+3. **Upload do Documento:** Enviei a imagem da Nota Fiscal (`nota-fiscal.png`).
+4. **Inspeção de Resultados:** Ativei a opção **"Visualize table data"** para checar o mapeamento visual de células, linhas e colunas detectadas.
+5. **Exportação de Dados:** Guardei os dados das tabelas geradas e capturei as telas de evidência.
 
 ---
 
-## 📊 Resultados Extraídos
+## Resultados Obtidos
 
-O Amazon Textract identificou com precisão **4 tabelas principais** no documento fiscal analisado:
+O Textract identificou **4 tabelas** principais no documento:
 
-### 1. Table 1 — Dados Cadastrais do Destinatário
-
-| Campo | Valor Identificado |
-| :--- | :--- |
-| **NOME / RAZÃO SOCIAL** | Afonso Tomaz de Aquino |
-| **CNPJ / CPF** | 123.456.789-00 |
-| **ENDEREÇO** | Av. Boa Viagem, 1234, Apt 101 |
-| **BAIRRO / DISTRITO** | Boa Viagem |
-| **MUNICÍPIO / UF** | Recife / PE |
-| **CEP / INSCRIÇÃO ESTADUAL** | 51021-000 / 987.654.321.098 |
-
-* **Nível de Confiança (*Confidence Score*):** Variação de **52,7%** a **92,4%**.
+### Tabela 1: Dados do Destinatário
+- **Nome / Razão Social:** Afonso Tomaz de Aquino
+- **CNPJ / CPF:** 123.456.789-00
+- **Endereço:** Av. Boa Viagem, 1234, Apt 101 - Boa Viagem, Recife/PE (CEP: 51021-000)
+- **Inscrição Estadual:** 987.654.321.098
+- *Confidence Score:* Variou entre 52,7% e 92,4%.
 
 ---
 
-### 2. Table 2 — Detalhamento dos Produtos / Serviços
+### Tabela 2: Itens e Produtos
 
 | Código | Descrição do Produto / Serviço | Qtd | V. Unitário | V. Total | V. ICMS |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| **001** | Notebook Dell Inspiron 15 | 1,00 | R$ 3.250,00 | R$ 3.250,00 | R$ 585,00 |
-| **002** | Mouse Sem Fio Logitech | 2,00 | R$ 85,00 | R$ 170,00 | R$ 30,60 |
-| **003** | Teclado Mecânico Redragon | 1,00 | R$ 250,00 | R$ 250,00 | R$ 45,00 |
-| **004** | Monitor 24" LG Full HD | 1,00 | R$ 799,00 | R$ 799,00 | R$ 143,82 |
-| **005** | Headset HyperX Cloud Stinger | 1,00 | R$ 299,00 | R$ 299,00 | R$ 53,82 |
+| 001 | Notebook Dell Inspiron 15 | 1,00 | R$ 3.250,00 | R$ 3.250,00 | R$ 585,00 |
+| 002 | Mouse Sem Fio Logitech | 2,00 | R$ 85,00 | R$ 170,00 | R$ 30,60 |
+| 003 | Teclado Mecânico Redragon | 1,00 | R$ 250,00 | R$ 250,00 | R$ 45,00 |
+| 004 | Monitor 24" LG Full HD | 1,00 | R$ 799,00 | R$ 799,00 | R$ 143,82 |
+| 005 | Headset HyperX Cloud Stinger | 1,00 | R$ 299,00 | R$ 299,00 | R$ 53,82 |
 
-* **Nível de Confiança (*Confidence Score*):** Médias por célula elevadas, variando entre **86,0%** e **94,0%**.
-
----
-
-### 3. Table 3 — Cálculo do Imposto (ICMS)
-
-| Campo | Valor (R$) |
-| :--- | :---: |
-| **BASE DE CÁLCULO DO ICMS** | 4.768,00 |
-| **VALOR DO ICMS** | 858,24 |
-| **BASE DE CÁLCULO DO ICMS ST** | 0,00 |
-| **VALOR DO ICMS ST** | 0,00 |
-| **VALOR TOTAL DOS PRODUTOS** | 4.768,00 |
-
-* **Nível de Confiança (*Confidence Score*):** Variação entre **51,8%** e **84,3%**.
+- *Confidence Score:* Médias por célula elevadas, variando entre **86,0%** e **94,0%**.
 
 ---
 
-### 4. Table 4 — Despesas Adicionais e Valor Total da Nota Fiscal
-
-| Campo | Valor (R$) |
-| :--- | :---: |
-| **VALOR DO FRETE** | 0,00 |
-| **VALOR DO SEGURO** | 0,00 |
-| **DESCONTO** | 0,00 |
-| **OUTRAS DESP. ACESS.** | 0,00 |
-| **VALOR DO IPI** | 0,00 |
-| **VALOR TOTAL DA NOTA** | **4.768,00** |
-
-* **Nível de Confiança (*Confidence Score*):** Variação entre **63,8%** e **82,6%**.
+### Tabela 3: Cálculo do ICMS e Totais dos Produtos
+- **Base de Cálculo ICMS:** R$ 4.768,00 | **Valor ICMS:** R$ 858,24
+- **Base ICMS ST:** R$ 0,00 | **Valor ICMS ST:** R$ 0,00
+- **Valor Total dos Produtos:** R$ 4.768,00
+- *Confidence Score:* Variou de 51,8% a 84,3%.
 
 ---
 
-## 🎯 Aprendizados e Conclusões
-
-- **Leitura Estruturada vs OCR Simples:** O Amazon Textract vai além do OCR tradicional, mapeando relações semânticas entre texto, células e tabelas sem necessidade de modelos customizados de ML.
-- **Métricas de Confiança (Confidence Score):** Permite a criação de fluxos de *Human-in-the-Loop* (HITL), onde apenas extrações com confiança abaixo de uma determinada porcentagem (ex: < 80%) necessitam de revisão humana.
-- **Eficiência Financeira na AWS:** A execução isolada do recurso `Tables` comprovou ser suficiente e otimizada para documentos fiscais, evitando custos adicionais desnecessários na nuvem.
+### Tabela 4: Totais da Nota Fiscal
+- **Frete / Seguro / Desconto / IPI:** R$ 0,00
+- **Valor Total da Nota:** R$ 4.768,00
+- *Confidence Score:* Variou de 63,8% a 82,6%.
 
 ---
 
-## 👨‍💻 Autor
+## Minhas Observações e Aprendizados
 
-Desenvolvido por **Afonso Tomaz de Aquino** como parte dos desafios de projeto da **Digital Innovation One (DIO)**.
+- **Qualidade da Leitura x Tamanho da Fonte:** A tabela de produtos (Tabela 2) teve as maiores notas de confiança (>90%) por ter textos bem destacados. Em seções com fontes menores e mais compactas (como endereço e totais de impostos), a confiança variou entre 50% e 80%.
+- **Contexto Tabular:** Diferente de um OCR básico que apenas extrai texto solto, o recurso de tabelas mantém a associação relacional de cada célula com seu respectivo cabeçalho.
+- **Uso Prático em Produção:** Essas métricas de *Confidence Score* permitem criar filtros para enviar apenas documentos com baixa pontuação para validação humana (*Human-in-the-Loop*).
+
+---
+
+**Autor:** Afonso Tomaz de Aquino  
+**Desafio de Projeto:** Digital Innovation One (DIO) - Trilha IA & Cloud AWS
