@@ -1,0 +1,62 @@
+===============================================================================
+AMAZON TEXTRACT - EVIDÊNCIA DE EXTRAÇÃO DE TABELAS (ANALYZE DOCUMENT -> TABLES)
+===============================================================================
+
+Documento Analisado: Nota Fiscal Eletrônica (Exemplo)
+Serviço AWS: Amazon Textract
+Recurso Utilizado: Analyze Document (Tables)
+
+-------------------------------------------------------------------------------
+TABLE 1: DADOS DO DESTINATÁRIO / REMETENTE
+-------------------------------------------------------------------------------
+NOME / RAZÃO SOCIAL   : Afonso Tomaz de Aquino
+CNPJ / CPF            : 123.456.789-00
+ENDEREÇO              : Av. Boa Viagem, 1234, Apt 101
+BAIRRO / DISTRITO     : Boa Viagem
+MUNICÍPIO             : Recife
+UF                    : PE
+CEP                   : 51021-000
+INSCRIÇÃO ESTADUAL    : 987.654.321.098
+
+Confidence Scores (Table Cell):
+- NOME / RAZÃO SOCIAL: ~84.47% | Afonso Tomaz de Aquino: ~92.43%
+- ENDEREÇO: ~75.05%          | Av. Boa Viagem: ~81.93%
+- MUNICÍPIO/UF/CEP/IE: 52.73% a 82.47%
+
+-------------------------------------------------------------------------------
+TABLE 2: DADOS DOS PRODUTOS / SERVIÇOS
+-------------------------------------------------------------------------------
+CÓDIGO | DESCRIÇÃO DO PRODUTO / SERVIÇO     | QTD  | V. UNITÁRIO | V. TOTAL  | V. ICMS
+001    | Notebook Dell Inspiron 15          | 1,00 | 3.250,00    | 3.250,00  | 585,00
+002    | Mouse Sem Fio Logitech             | 2,00 | 85,00       | 170,00    | 30,60
+003    | Teclado Mecânico Redragon          | 1,00 | 250,00      | 250,00    | 45,00
+004    | Monitor 24" LG Full HD             | 1,00 | 799,00      | 799,00    | 143,82
+005    | Headset HyperX Cloud Stinger       | 1,00 | 299,00      | 299,00    | 53,82
+
+Confidence Scores (Table Cell):
+- Médias de confiança por linha: ~86.0% a 94.0%
+
+-------------------------------------------------------------------------------
+TABLE 3: CÁLCULO DO IMPOSTO (ICMS E PRODUTOS)
+-------------------------------------------------------------------------------
+BASE DE CÁLCULO DO ICMS    : R$ 4.768,00
+VALOR DO ICMS              : R$ 858,24
+BASE DE CÁLCULO DO ICMS ST : R$ 0,00
+VALOR DO ICMS ST           : R$ 0,00
+VALOR TOTAL DOS PRODUTOS   : R$ 4.768,00
+
+Confidence Scores (Table Cell):
+- Variação entre 51.8% e 84.3%
+
+-------------------------------------------------------------------------------
+TABLE 4: DESPESAS ADICIONAIS E VALOR TOTAL DA NOTA
+-------------------------------------------------------------------------------
+VALOR DO FRETE         : R$ 0,00
+VALOR DO SEGURO        : R$ 0,00
+DESCONTO               : R$ 0,00
+OUTRAS DESP. ACESS.    : R$ 0,00
+VALOR DO IPI           : R$ 0,00
+VALOR TOTAL DA NOTA    : R$ 4.768,00
+
+Confidence Scores (Table Cell):
+- Variação entre 63.8% e 82.6%
